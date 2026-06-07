@@ -1,0 +1,146 @@
+$bg: #f1f5f9;
+$panel-radius: 14px;
+
+/* ----- sidebar brand ----- */
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 64px;
+  padding: 0 20px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+
+  &__icon {
+    font-size: 22px;
+    color: #38bdf8;
+  }
+}
+
+/* ----- header ----- */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  padding: 0 24px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+
+  &__title {
+    margin: 0 !important;
+    line-height: 1.2;
+  }
+
+  &__clock {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #475569;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ----- content ----- */
+.app-content {
+  padding: 20px;
+  background: $bg;
+}
+
+/* ----- stat cards ----- */
+.stat-card {
+  border-radius: $panel-radius;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+
+  &__icon {
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+}
+
+/* ----- generic panel ----- */
+.panel {
+  border-radius: $panel-radius;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+/* ----- dashboard layout ----- */
+.dashboard {
+  &__main {
+    margin-top: 16px;
+  }
+
+  &__side {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+/* ----- map panel ----- */
+.map-panel {
+  &__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  &__map {
+    height: 68vh;
+    min-height: 460px;
+  }
+}
+
+.map-filters {
+  color: #64748b;
+}
+
+.map-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+
+  &__layers {
+    display: flex;
+  }
+
+  &__layer {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #475569;
+    cursor: pointer;
+  }
+}
+
+/* ----- area stats rows ----- */
+.area-row {
+  cursor: pointer;
+  transition: background 0.15s ease;
+  padding-inline: 8px !important;
+  border-radius: 8px;
+
+  &:hover {
+    background: #f8fafc;
+  }
+
+  &--active {
+    background: #eff6ff;
+  }
+
+  &__name {
+    font-size: 13px;
+    color: #1e293b;
+  }
+
+  &__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
