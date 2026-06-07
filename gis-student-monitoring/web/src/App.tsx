@@ -1,45 +1,30 @@
-import { Route, Routes, useNavigate } from "react-router-dom";
-import { MapComponent } from "./components";
-import { Segmented } from "antd";
-import { ManagePage } from "./pages";
-import { useEffect, useState } from "react";
+import { Route, Routes, useLocation } from "react-router-dom";
+import { AppLayout } from "./components";
+import { HomePage, ManagePage } from "./pages";
+import "./App.scss";
+
+const PAGE_META: Record<string, { title: string; subtitle: string }> = {
+  "/manage": {
+    title: "Quản lý dữ liệu",
+    subtitle: "Sinh viên, lớp, thẻ, vị trí, thiết bị và giao dịch",
+  },
+  "/": {
+    title: "Bảng điều khiển giám sát sinh viên",
+    subtitle: "Theo dõi vị trí sinh viên theo thời gian gần thực trên nền GIS",
+  },
+};
 
 function App() {
-  const [tab, setTab] = useState<string>("Home");
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    if (tab === "Home") {
-      navigate("/");
-      return;
-    }
-
-    navigate(`/${tab.toLowerCase()}`);
-  }, [tab]);
-
-  const handleChange = (value: string) => {
-    setTab(value);
-  };
+  const location = useLocation();
+  const meta = PAGE_META[location.pathname] ?? PAGE_META["/"];
 
   return (
-    <div
-      style={{
-        padding: "20px",
-      }}
-    >
-      <div style={{ width: "80%", margin: "auto" }}>
-        <Segmented<string>
-          options={["Home", "Manage"]}
-          onChange={handleChange}
-          style={{ width: "fit-content", marginBottom: 16 }}
-          value={tab}
-        />
-        <Routes>
-          <Route path="/" element={<MapComponent />} />
-          <Route path="/manage" element={<ManagePage />} />
-        </Routes>
-      </div>
-    </div>
+    <AppLayout title={meta.title} subtitle={meta.subtitle}>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/manage" element={<ManagePage />} />
+      </Routes>
+    </AppLayout>
   );
 }
 

@@ -5,6 +5,7 @@ export interface IStudent {
   id: number;
   name: string;
   email: string;
+  classId?: number;
   lat?: number;
   lng?: number;
   createdAt: Date;

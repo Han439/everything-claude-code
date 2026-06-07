@@ -1,6 +1,5 @@
-import { create } from "domain";
-
-export const API_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
+export const API_URL =
+  process.env.REACT_APP_API_URL || "http://localhost:5555";
 
 export const getEndpoint = (id?: number) => ({
   students: {
@@ -33,5 +32,10 @@ export const getEndpoint = (id?: number) => ({
     create: `${API_URL}/property/create`,
     update: `${API_URL}/property/update/${id}`,
     delete: `${API_URL}/property/delete/${id}`,
+  },
+  analytics: {
+    overview: `${API_URL}/analytics/overview`,
+    areaStats: `${API_URL}/analytics/area-stats`,
+    locations: `${API_URL}/analytics/locations`,
   },
 });

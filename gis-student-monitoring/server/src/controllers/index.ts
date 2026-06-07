@@ -7,6 +7,7 @@ import { CsvController } from './csv/csv.controller';
 import { PositionController } from './positions/positions.controller';
 import { LogController } from './logs/log.controller';
 import { PropController } from './properties/properties.controller';
+import { AnalyticsController } from './analytics/analytics.controller';
 
 @Module({
   imports: [UseCaseModule],
@@ -18,6 +19,7 @@ import { PropController } from './properties/properties.controller';
     PositionController,
     LogController,
     PropController,
+    AnalyticsController,
   ],
 })
 export class ControllerModule {}

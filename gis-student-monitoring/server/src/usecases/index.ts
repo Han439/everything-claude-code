@@ -7,6 +7,7 @@ import { CsvService } from './csv/csv.service';
 import { PositionUseCase } from './positions/positions.usecase';
 import { LogUseCase } from './logs/log.usecase';
 import { PropUseCase } from './properties/properties.usecase';
+import { AnalyticsUseCase } from './analytics/analytics.usecase';
 
 @Module({
   imports: [InfrastructuresModule],
@@ -39,6 +40,10 @@ import { PropUseCase } from './properties/properties.usecase';
       provide: 'PROPERTY_USE_CASE',
       useClass: PropUseCase,
     },
+    {
+      provide: 'ANALYTICS_USE_CASE',
+      useClass: AnalyticsUseCase,
+    },
   ],
   exports: [
     'STUDENT_USE_CASE',
@@ -48,6 +53,7 @@ import { PropUseCase } from './properties/properties.usecase';
     'POSITION_USE_CASE',
     'LOG_USE_CASE',
     'PROPERTY_USE_CASE',
+    'ANALYTICS_USE_CASE',
   ],
 })
 export class UseCaseModule {}
